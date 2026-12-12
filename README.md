@@ -49,6 +49,12 @@ codex plugin add ponytail@ponytail
 ```
 В Codex попроси человека: запустить `codex`, открыть `/hooks`, разрешить два хука ponytail. Если человек работает в приложении Codex — перезапустить его.
 
+Строка расхода внизу Codex (вместо панели ponytail, которая есть только в Claude): добавь в `~/.codex/config.toml` в раздел `[tui]` (нет раздела — создай; `status_line` уже есть — не трогай, спроси человека):
+```toml
+status_line = ["model-with-reasoning", "context-usage", "used-tokens", "five-hour-limit", "weekly-limit"]
+```
+Запусти `codex` и проверь, что строка видна. Если нет — попроси человека набрать `/statusline` и выбрать те же пункты: модель, контекст, токены, лимит на 5 часов, лимит на неделю.
+
 ### 3. Скиллы Halyk
 
 ```bash
@@ -98,7 +104,7 @@ codex mcp add notion --url https://mcp.notion.com/mcp
 | `/ponytail off` или «stop ponytail» | выключить |
 | `/ponytail-help` | подсказка по командам |
 
-В Claude команды пишутся с приставкой: `/ponytail:ponytail lite`, `/ponytail:ponytail-help`. Над полем ввода видно, какой уровень включён.
+В Claude команды пишутся с приставкой: `/ponytail:ponytail lite`, `/ponytail:ponytail-help`. В Claude над полем ввода есть панель: уровень, цена задачи и время, кнопки «Ревью», «Аудит», «Доска» (все задачи и траты за месяц). В Codex вместо неё строка внизу: сколько токенов ушло на задачу и сколько осталось лимита на 5 часов и на неделю.
 
 ## Что в наборе
 
