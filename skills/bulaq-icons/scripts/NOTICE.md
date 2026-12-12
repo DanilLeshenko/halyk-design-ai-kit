@@ -1,0 +1,1 @@
+`sheet.mjs` и `package.json` взяты без изменений из скилла draw-icons (github.com/ronykax/skills, лицензия Apache 2.0, текст в LICENSE-draw-icons.txt). Методика рисования в SKILL.md частично основана на этом скилле и переписана под Bulaq.
