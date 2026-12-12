@@ -82,6 +82,7 @@ gh auth login -h github.com -p https --web < /dev/null
 ```bash
 gh auth setup-git
 git clone https://github.com/DanilLeshenko/halyk-design-ai-kit.git ~/halyk-design-ai-kit
+git clone https://github.com/DanilLeshenko/BulaqDS.git ~/BulaqDS
 bash ~/halyk-design-ai-kit/update.sh
 ```
 Если `git clone` пишет «not found» — у аккаунта нет доступа: пусть человек попросит владельца набора добавить его в репозиторий.
@@ -133,7 +134,7 @@ codex mcp add notion --url https://mcp.notion.com/mcp
 
 | Скилл | Когда срабатывает | Пример просьбы |
 |---|---|---|
-| `bulaq-components` | работа с библиотеками Bulaq Components и Bulaq Core | «Собери этот экран на компонентах Bulaq», «Сверь макет с ДС» |
+| `bulaq-components` | работа с библиотеками Bulaq Components и Bulaq Core, код компонентов на SwiftUI (BulaqDS) | «Собери этот экран на компонентах Bulaq», «Сверь макет с ДС» |
 | `bulaq-icons` | новая иконка или перерисовка в стиле Core | «Нарисуй иконку „кошелёк“ для Bulaq» |
 | `figma-dev-handoff` | подготовка макетов к разработке | «Подготовь секцию к передаче в разработку» |
 | `html-prototype` | прототип флоу по макетам и видео для презентации | «Собери прототип этого флоу по секции в Figma» |

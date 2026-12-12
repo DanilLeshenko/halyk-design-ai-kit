@@ -4,6 +4,7 @@
 set -e
 KIT="$(cd "$(dirname "$0")" && pwd)"
 git -C "$KIT" pull --ff-only -q || echo "Не удалось скачать обновления, ставлю то, что уже есть."
+[ -d "$HOME/BulaqDS/.git" ] && { git -C "$HOME/BulaqDS" pull --ff-only -q && echo "BulaqDS обновлён." || echo "BulaqDS не обновился: есть свои правки или нет сети."; }
 
 ROOTS=()
 command -v claude >/dev/null && ROOTS+=("$HOME/.claude/skills")
