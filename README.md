@@ -74,18 +74,22 @@ status_line = ["model-with-reasoning", "context-usage", "used-tokens", "five-hou
 
 ### 3. Скиллы Halyk
 
-Репозиторий закрытый: у человека должен быть аккаунт GitHub с доступом к нему. Если `gh auth status` говорит, что вход не выполнен, запусти вход сам:
 ```bash
-gh auth login -h github.com -p https --web < /dev/null
-```
-Команда покажет код из 8 знаков. Открой человеку `https://github.com/login/device` (`open …`), дай код и попроси нажать Continue и Authorize. Дождись «✓ Logged in» и продолжай:
-```bash
-gh auth setup-git
 git clone https://github.com/DanilLeshenko/halyk-design-ai-kit.git ~/halyk-design-ai-kit
-git clone https://github.com/DanilLeshenko/BulaqDS.git ~/BulaqDS
 bash ~/halyk-design-ai-kit/update.sh
 ```
-Если `git clone` пишет «not found» — у аккаунта нет доступа: пусть человек попросит владельца набора добавить его в репозиторий.
+
+**BulaqDS** (код компонентов на SwiftUI) — закрытый репозиторий, нужен только тем, кто делает нативные прототипы. Спроси человека, нужен ли он. Если да:
+```bash
+gh auth status || gh auth login -h github.com -p https --web < /dev/null
+```
+Вход покажет код из 8 знаков: открой человеку `https://github.com/login/device`, дай код, попроси нажать Continue и Authorize. Затем:
+```bash
+gh auth setup-git
+git clone https://github.com/DanilLeshenko/BulaqDS.git ~/BulaqDS
+```
+«not found» — у аккаунта нет доступа: пусть человек попросит владельца набора добавить его.
+
 Скрипт кладёт скиллы в `~/.claude/skills` (Claude) и `~/.agents/skills` (Codex). Если в новом треде Codex их не видит — скопируй те же папки в `~/.codex/skills`.
 
 **Обновление** (когда человек просит «обнови набор»): `bash ~/halyk-design-ai-kit/update.sh`.
