@@ -75,7 +75,7 @@ status_line = ["model-with-reasoning", "context-usage", "used-tokens", "five-hou
 ### 3. Скиллы Halyk
 
 ```bash
-git clone <АДРЕС_РЕПОЗИТОРИЯ> ~/halyk-design-ai-kit
+git clone https://github.com/DanilLeshenko/halyk-design-ai-kit.git ~/halyk-design-ai-kit
 bash ~/halyk-design-ai-kit/update.sh
 ```
 Если `git clone` просит логин — попроси человека войти в аккаунт, где лежит репозиторий, и повтори.
